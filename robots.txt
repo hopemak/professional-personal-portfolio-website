@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://professional-personal-portfolio-web-seven.vercel.app/sitemap.xml

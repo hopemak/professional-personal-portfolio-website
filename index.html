@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>Abdi Mekonin—Full-Stack Developer</title>
-<meta name="description" content="Abdi Mekonin — Full-Stack Developer. Ultra-premium neon portfolio with 3D hero, particles, AI chat, timeline, projects, and more." />
+<meta name="description" content="Abdi Mekonin — Full-Stack Developer. Portfolio of Abdi Mekonin, a full-stack developer from Ethiopia building web apps, APIs and AI tools. See projects, skills and contact details." />
 <!-- Libraries -->
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
@@ -12,8 +12,18 @@
 <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.7.2/vanilla-tilt.min.js"></script>
 <link rel="stylesheet" href="./portfolio.css">
+<link rel="stylesheet" href="./enhancements.css">
+<meta name="theme-color" content="#02040a">
+<link rel="canonical" href="https://professional-personal-portfolio-web-seven.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Abdi Mekonin — Full-Stack Developer">
+<meta property="og:description" content="Web apps, APIs and AI tools. Projects, skills and contact details.">
+<meta property="og:image" content="https://professional-personal-portfolio-web-seven.vercel.app/photo_2025-11-29_06-49-10.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%232ec4ff'/%3E%3Ctext x='32' y='43' font-size='28' font-weight='700' text-anchor='middle' fill='%2302101a' font-family='Arial'%3EAM%3C/text%3E%3C/svg%3E">
 </head>
 <body data-theme="dark">
+<a class="skip-link" href="#main">Skip to content</a>
+<noscript><style>#loading{display:none!important}[data-aos]{opacity:1!important;transform:none!important}</style></noscript>
 <!-- Loading overlay -->
 <div id="loading" aria-hidden="false">
   <div class="logo-am" style="width:64px;height:64px;font-size:20px">AM</div>
@@ -70,7 +80,7 @@
   </div>
 </header>
 
-<main class="container">
+<main class="container" id="main">
 
   <!-- HERO -->
   <section class="hero">
@@ -251,8 +261,8 @@
           <div><strong>Languages</strong></div>
           <div class="wheel-wrap"><div class="wheel" id="wheelDisplay" aria-hidden="true"></div></div>
           <div class="socials mt-3 d-flex gap-2 justify-content-center">
-            <a href="#" title="GitHub"><i class="fa fa-github"></i></a>
-            <a href="#" title="LinkedIn"><i class="fa fa-linkedin"></i></a>
+            <a href="https://github.com/hopemak" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+            <a href="#" title="LinkedIn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
             <a href="mailto:abdimekonin123@gmail.com" title="Email"><i class="fa fa-envelope"></i></a>
           </div>
         </div>
@@ -265,11 +275,12 @@
     <h3>Contact</h3>
     <div class="row mt-3">
       <div class="col-lg-7">
-        <form id="contactForm">
+        <form id="contactForm" data-endpoint="">
           <div class="mb-3"><label class="form-label">Name</label><input id="cname" class="form-control" placeholder="Your name" required></div>
           <div class="mb-3"><label class="form-label">Email</label><input id="cemail" type="email" class="form-control" placeholder="you@example.com" required></div>
           <div class="mb-3"><label class="form-label">Message</label><textarea id="cmessage" class="form-control" rows="5" required></textarea></div>
           <button class="btn btn-primary">Send</button>
+          <p id="formStatus" class="small mt-3" role="status" aria-live="polite"></p>
         </form>
       </div>
 
@@ -294,7 +305,8 @@
 <!-- Scripts -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
-<script src="./portfolio.js"></script> 
+<script src="./portfolio.js"></script>
+<script src="./enhancements.js"></script> 
 </body>
 </html>
 
