@@ -173,3 +173,24 @@
 .chip:hover{transform:translateY(-2px);border-color:var(--accent1);box-shadow:0 0 14px rgba(0,200,255,.35)}
 .info-card:hover{transform:translateY(-3px);box-shadow:0 8px 26px rgba(0,200,255,.18)}
 @media (prefers-reduced-motion:reduce){.info-card,.chip{transition:none}.info-card:hover,.chip:hover{transform:none}}
+
+/* ===== Timeline ===== */
+.timeline-item{
+  padding:1.1rem 1.4rem 1.1rem 2.6rem !important;
+  transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
+}
+.timeline-item .dot{top:1.2rem !important;transition:box-shadow .25s ease,transform .25s ease}
+.timeline-item .tl-year{
+  display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.22em;
+  background:linear-gradient(90deg,var(--accent1),var(--accent2));
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent;
+}
+.timeline-item .tl-title{margin:.2rem 0 .3rem;font-size:1.1rem;font-weight:700}
+.timeline-item .tl-desc{margin:0;max-width:62ch;font-size:.9rem;line-height:1.5;color:var(--muted)}
+.timeline-item:hover{transform:translateY(-3px);border-color:var(--accent1);box-shadow:0 10px 28px rgba(0,200,255,.14)}
+.timeline-item:hover .dot{transform:scale(1.12);box-shadow:0 0 18px rgba(0,200,255,.6),0 0 30px rgba(140,90,255,.4)}
+@media (prefers-reduced-motion:reduce){
+  .timeline-item,.timeline-item .dot{transition:none}
+  .timeline-item:hover,.timeline-item:hover .dot{transform:none}
+}
