@@ -142,3 +142,34 @@
 .fact-dots button{width:8px;height:8px;padding:0;border:0;border-radius:8px;background:var(--glass-border);cursor:pointer;transition:width .25s,background .25s}
 .fact-dots button.on{width:22px;background:linear-gradient(90deg,var(--accent1),var(--accent2))}
 @media (prefers-reduced-motion:reduce){.fact-card{transition:none}}
+
+/* ===== About section ===== */
+.about-lead{
+  margin:.2rem 0 .7rem;font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--accent1);
+}
+.hl{color:#fff;font-weight:600}
+[data-theme="light"] .hl{color:inherit}
+.info-card{
+  display:flex;gap:.85rem;align-items:flex-start;height:100%;padding:1rem 1.1rem;
+  border-radius:14px;transition:transform .25s ease,box-shadow .25s ease;
+}
+.info-card>i{
+  flex:0 0 42px;height:42px;border-radius:12px;display:grid;place-items:center;
+  font-size:1.05rem;color:#fff;background:linear-gradient(135deg,var(--accent1),var(--accent2));
+  box-shadow:0 0 16px rgba(0,200,255,.35);
+}
+.info-card strong{display:block;margin-bottom:.15rem}
+.skills-card{padding:1.1rem 1.2rem;border-radius:14px}
+.skills-card h6{margin:0 0 .8rem;font-weight:700}
+.skill-group+.skill-group{margin-top:.9rem}
+.skill-group small{display:block;margin-bottom:.4rem;font-size:.62rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent1)}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem}
+.chip{
+  padding:.28rem .7rem;border-radius:999px;font-size:.78rem;font-weight:600;
+  border:1px solid var(--glass-border);background:rgba(255,255,255,.04);
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.chip:hover{transform:translateY(-2px);border-color:var(--accent1);box-shadow:0 0 14px rgba(0,200,255,.35)}
+.info-card:hover{transform:translateY(-3px);box-shadow:0 8px 26px rgba(0,200,255,.18)}
+@media (prefers-reduced-motion:reduce){.info-card,.chip{transition:none}.info-card:hover,.chip:hover{transform:none}}
