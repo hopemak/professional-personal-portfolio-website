@@ -101,3 +101,22 @@
   content:"";display:block;width:84px;height:4px;border-radius:4px;margin-top:1.1rem;
   background:linear-gradient(90deg,var(--accent1),var(--accent2));
 }
+
+/* ===== Skills ring ===== */
+.wheel{animation:none !important;transform:none !important}
+.wheel .wl-item{
+  position:absolute;left:50%;top:50%;width:106px;padding:.45rem .5rem;
+  border-radius:12px;text-align:center;color:#fff;line-height:1.1;
+  background:linear-gradient(135deg,var(--accent1),var(--accent2));
+  box-shadow:0 0 0 1px rgba(255,255,255,.18) inset,0 6px 18px rgba(0,0,0,.45);
+  will-change:transform,opacity;user-select:none;
+}
+.wheel .wl-item b{display:block;font-size:.92rem;font-weight:800;letter-spacing:.01em}
+.wheel .wl-item span{display:block;margin-top:3px;font-size:.58rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;opacity:.9}
+.wheel .wl-item.hot{box-shadow:0 0 0 1px rgba(255,255,255,.4) inset,0 0 22px rgba(0,200,255,.6),0 0 36px rgba(140,90,255,.35)}
+.wheel .wl-core{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:150px;text-align:center;line-height:1.3;z-index:0;pointer-events:none;
+}
+.wheel .wl-core small{display:block;font-size:.6rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--accent1)}
+.wheel .wl-core strong{display:block;font-size:.8rem;font-weight:700;color:var(--muted)}

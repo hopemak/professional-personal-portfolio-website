@@ -142,3 +142,52 @@ if(chat&&input&&send){
   document.addEventListener('click',e=>{if(!hdr.contains(e.target))set(false)});
   addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
 })();
+
+/* ===== Skills ring: rebuilt with focus labels ===== */
+(function(){
+var ITEMS=[
+ ['MongoDB','MERN',1],['TypeScript','Typed web apps',1],['Java','Software eng.',0],
+ ['Express','MERN',1],['Python','AI & ML',1],['C++','Systems',0],
+ ['React','MERN',1],['Flutter','Mobile apps',0],['C#','.NET apps',0],
+ ['Node.js','MERN',1],['JavaScript','Web apps',0],['SQL','Databases',0],
+ ['HTML','Markup',0],['CSS','Styling',0]
+];
+function init(){
+  var w=document.querySelector('.wheel');
+  if(!w||w.getAttribute('data-wl'))return;
+  w.setAttribute('data-wl','1');
+  w.innerHTML='';
+  var core=document.createElement('div');
+  core.className='wl-core wl';
+  core.innerHTML='<small>Focus</small><strong>MERN &middot; TypeScript</strong><strong>Python for AI</strong>';
+  w.appendChild(core);
+  var els=ITEMS.map(function(d){
+    var e=document.createElement('div');
+    e.className='wl-item wl'+(d[2]?' hot':'');
+    e.innerHTML='<b>'+d[0]+'</b><span>'+d[1]+'</span>';
+    w.appendChild(e);return e;
+  });
+  /* remove anything the older scripts add later */
+  new MutationObserver(function(ms){
+    ms.forEach(function(m){m.addedNodes.forEach(function(n){
+      if(n.nodeType===1&&!n.classList.contains('wl'))n.remove();
+    });});
+  }).observe(w,{childList:true});
+  var a=0,paused=false;
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  w.addEventListener('pointerenter',function(){paused=true});
+  w.addEventListener('pointerleave',function(){paused=false});
+  function draw(){
+    var pw=(w.parentElement&&w.parentElement.clientWidth)||440;
+    var R=Math.max(105,Math.min(190,pw/2-62)),n=els.length;
+    els.forEach(function(e,i){
+      var t=(i/n)*2*Math.PI+a,s=Math.sin(t),c=Math.cos(t),depth=(c+1)/2;
+      e.style.transform='translate(-50%,-50%) translate('+(s*R).toFixed(1)+'px,'+(c*R*0.3).toFixed(1)+'px) scale('+(0.68+0.4*depth).toFixed(3)+')';
+      e.style.opacity=(0.35+0.65*depth).toFixed(2);
+      e.style.zIndex=Math.round(depth*100)+1;
+    });
+  }
+  (function tick(){if(!paused&&!reduce)a+=0.0045;draw();requestAnimationFrame(tick);})();
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
