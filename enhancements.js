@@ -234,3 +234,36 @@ function init(){
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
+
+/* ===== Extra featured projects (trial) ===== */
+(function(){
+var EXTRA=[
+ {icon:"fa-hotel",title:"Waliso Hotel",
+  text:"Hotel website, live and deployed on Vercel.",
+  url:"https://waliso-hotel-aome.vercel.app/",note:""},
+ {icon:"fa-lightbulb",title:"AI Innovation Platform",
+  text:"Platform for Ethiopian innovators with AI-powered incubation and support, built for the Ministry of Innovation and Technology.",
+  url:"https://mint-frontend-1.onrender.com",note:"May take a moment to load on first visit."}
+];
+function init(){
+  var grid=document.querySelector('#projects .projects-grid');
+  if(!grid||document.getElementById('extraProjects'))return;
+  var row=document.createElement('div');
+  row.id='extraProjects';row.className='extra-projects';
+  EXTRA.forEach(function(p){
+    var c=document.createElement('div');c.className='card-clean extra-card';
+    var i=document.createElement('i');i.className='fa-solid '+p.icon;
+    var body=document.createElement('div');
+    var h=document.createElement('h5');h.textContent=p.title;
+    var t=document.createElement('p');t.textContent=p.text;
+    var a=document.createElement('a');a.href=p.url;a.target='_blank';a.rel='noopener';
+    a.className='extra-link';a.innerHTML='Live demo <i class="fa-solid fa-arrow-up-right-from-square"></i>';
+    body.appendChild(h);body.appendChild(t);
+    if(p.note){var n=document.createElement('small');n.textContent=p.note;body.appendChild(n);}
+    body.appendChild(a);
+    c.appendChild(i);c.appendChild(body);row.appendChild(c);
+  });
+  grid.parentNode.insertBefore(row,grid.nextSibling);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();

@@ -173,3 +173,24 @@
 .chip:hover{transform:translateY(-2px);border-color:var(--accent1);box-shadow:0 0 14px rgba(0,200,255,.35)}
 .info-card:hover{transform:translateY(-3px);box-shadow:0 8px 26px rgba(0,200,255,.18)}
 @media (prefers-reduced-motion:reduce){.info-card,.chip{transition:none}.info-card:hover,.chip:hover{transform:none}}
+
+/* ===== Extra featured projects ===== */
+.extra-projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.25rem;margin-top:1.25rem}
+.extra-card{display:flex;gap:1rem;align-items:flex-start;padding:1.2rem;border-radius:14px;transition:transform .25s ease,box-shadow .25s ease}
+.extra-card:hover{transform:translateY(-4px);box-shadow:0 10px 28px rgba(0,200,255,.18)}
+.extra-card>i{
+  flex:0 0 48px;height:48px;border-radius:12px;display:grid;place-items:center;
+  font-size:1.2rem;color:#fff;background:linear-gradient(135deg,var(--accent1),var(--accent2));
+  box-shadow:0 0 16px rgba(0,200,255,.35);
+}
+.extra-card h5{margin:0 0 .3rem;font-weight:700}
+.extra-card p{margin:0 0 .5rem;font-size:.9rem;line-height:1.45;color:var(--muted)}
+.extra-card small{display:block;margin-bottom:.6rem;font-size:.72rem;opacity:.7}
+.extra-link{
+  display:inline-flex;align-items:center;gap:.45rem;padding:.4rem .9rem;border-radius:999px;
+  font-size:.82rem;font-weight:600;text-decoration:none;color:#fff;
+  background:linear-gradient(135deg,var(--accent1),var(--accent2));
+  transition:box-shadow .25s ease,transform .25s ease;
+}
+.extra-link:hover{color:#fff;transform:translateY(-1px);box-shadow:0 0 18px rgba(0,200,255,.5)}
+@media (prefers-reduced-motion:reduce){.extra-card,.extra-link{transition:none}.extra-card:hover,.extra-link:hover{transform:none}}
