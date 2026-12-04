@@ -30,3 +30,47 @@
 @media (max-width:767.98px){.menu-toggle{display:inline-grid;place-items:center}}
 @media (min-width:768px){.mobile-menu{display:none!important}}
 @media (max-width:575.98px){.nav-wrap{flex-wrap:wrap;gap:.6rem;padding:.8rem 1rem}}
+
+/* ===== Brand / logo upgrade ===== */
+.brand{display:flex;align-items:center;gap:.85rem}
+.brand .logo-am{
+  position:relative;border-radius:14px;
+  background:linear-gradient(135deg,var(--accent1),var(--accent2));
+  color:#fff;font-weight:800;letter-spacing:.5px;
+  box-shadow:0 0 0 1px rgba(255,255,255,.22) inset,
+             0 6px 22px rgba(0,200,255,.35),
+             0 0 30px rgba(140,90,255,.35);
+  transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;
+}
+.brand .logo-am::after{
+  content:"";position:absolute;inset:-5px;border-radius:18px;
+  border:1px solid var(--accent1);opacity:.45;
+  animation:amRing 2.8s ease-out infinite;pointer-events:none;
+}
+.brand:hover .logo-am{
+  transform:rotate(-6deg) scale(1.07);
+  box-shadow:0 0 0 1px rgba(255,255,255,.3) inset,
+             0 8px 28px rgba(0,200,255,.55),
+             0 0 40px rgba(140,90,255,.55);
+}
+.brand > div:last-child > div:first-child{
+  font-size:1.12rem;font-weight:800 !important;letter-spacing:.2px;line-height:1.15;
+  background:linear-gradient(90deg,#fff 0%,var(--accent1) 60%,var(--accent2) 100%);
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent;
+}
+.brand small{
+  margin-top:3px;font-size:.66rem;font-weight:600;
+  text-transform:uppercase;letter-spacing:.2em;
+  color:var(--accent1) !important;opacity:.9;
+}
+[data-theme="light"] .brand > div:last-child > div:first-child{
+  background:linear-gradient(90deg,#0b1220 0%,var(--accent1) 70%,var(--accent2) 100%);
+  -webkit-background-clip:text;background-clip:text;
+}
+@keyframes amRing{
+  0%{transform:scale(.92);opacity:.55}
+  70%,100%{transform:scale(1.18);opacity:0}
+}
+@media (prefers-reduced-motion:reduce){.brand .logo-am::after{animation:none}}
+@media (max-width:576px){.brand small{letter-spacing:.14em}}
