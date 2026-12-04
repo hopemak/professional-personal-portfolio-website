@@ -191,3 +191,46 @@ function init(){
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
+
+/* ===== Fun facts rotator ===== */
+(function(){
+var FACTS=[
+ ["fa-layer-group","Main stack","I focus on the MERN stack, TypeScript and Python for AI."],
+ ["fa-code","Languages","I work across 14 languages and tools, from C++ and Java to Flutter."],
+ ["fa-diagram-project","Club system","My club management system was praised as robust and well-documented."],
+ ["fa-people-group","Mentoring","I enjoy mentoring other students and keeping explanations clear."],
+ ["fa-mobile-screen","Mobile","I build mobile apps with Flutter as well as web apps."]
+];
+function init(){
+  var wrap=document.querySelector('.wheel-wrap');
+  if(!wrap||document.getElementById('factBox'))return;
+  var box=document.createElement('div');
+  box.id='factBox';box.className='fact-box';
+  box.innerHTML='<div class="fact-card" aria-live="polite"><i class="fa-solid"></i><div><small></small><p></p></div></div><div class="fact-dots"></div>';
+  wrap.parentNode.insertBefore(box,wrap.nextSibling);
+  var card=box.querySelector('.fact-card'),ico=card.querySelector('i'),
+      lab=card.querySelector('small'),txt=card.querySelector('p'),dots=box.querySelector('.fact-dots');
+  var cur=0,paused=false,timer;
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  FACTS.forEach(function(f,i){
+    var b=document.createElement('button');
+    b.type='button';b.setAttribute('aria-label','Fact '+(i+1));
+    b.addEventListener('click',function(){show(i);});
+    dots.appendChild(b);
+  });
+  function show(i){
+    cur=i;card.classList.add('out');
+    setTimeout(function(){
+      var f=FACTS[i];
+      ico.className='fa-solid '+f[0];lab.textContent=f[1];txt.textContent=f[2];
+      Array.prototype.forEach.call(dots.children,function(d,k){d.classList.toggle('on',k===i);});
+      card.classList.remove('out');
+    },reduce?0:250);
+  }
+  box.addEventListener('pointerenter',function(){paused=true});
+  box.addEventListener('pointerleave',function(){paused=false});
+  show(0);
+  if(!reduce){timer=setInterval(function(){if(!paused)show((cur+1)%FACTS.length);},4500);}
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();

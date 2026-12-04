@@ -120,3 +120,25 @@
 }
 .wheel .wl-core small{display:block;font-size:.6rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--accent1)}
 .wheel .wl-core strong{display:block;font-size:.8rem;font-weight:700;color:var(--muted)}
+
+/* ===== Fun facts rotator ===== */
+.fact-box{margin-top:1rem}
+.fact-card{
+  display:flex;gap:.85rem;align-items:center;min-height:92px;padding:.9rem 1rem;
+  border-radius:14px;border:1px solid var(--glass-border);
+  background:linear-gradient(135deg,rgba(0,200,255,.10),rgba(140,90,255,.12));
+  transition:opacity .25s ease,transform .25s ease;
+}
+.fact-card.out{opacity:0;transform:translateY(8px)}
+.fact-card i{
+  flex:0 0 46px;height:46px;border-radius:12px;display:grid;place-items:center;
+  font-size:1.2rem;color:#fff;
+  background:linear-gradient(135deg,var(--accent1),var(--accent2));
+  box-shadow:0 0 18px rgba(0,200,255,.4);
+}
+.fact-card small{display:block;font-size:.62rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent1)}
+.fact-card p{margin:.2rem 0 0;font-size:.9rem;line-height:1.35}
+.fact-dots{display:flex;justify-content:center;gap:.4rem;margin-top:.6rem}
+.fact-dots button{width:8px;height:8px;padding:0;border:0;border-radius:8px;background:var(--glass-border);cursor:pointer;transition:width .25s,background .25s}
+.fact-dots button.on{width:22px;background:linear-gradient(90deg,var(--accent1),var(--accent2))}
+@media (prefers-reduced-motion:reduce){.fact-card{transition:none}}
