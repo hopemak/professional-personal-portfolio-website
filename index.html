@@ -451,7 +451,62 @@ a.addEventListener('error',function(){btn.disabled=true;title.textContent='Audio
 setTimeout(function(){if(a.error||a.networkState===3){btn.disabled=true;title.textContent='Audio coming soon';dur.textContent='';}},800);
 bar.addEventListener('click',function(e){if(!a.duration)return;var r=bar.getBoundingClientRect();a.currentTime=((e.clientX-r.left)/r.width)*a.duration;});
 })();
-</script></body>
+</script><style id="field-fix-style">
+html body #contact input,
+html body #contact textarea,
+html body #contact select,
+html body input.form-control,
+html body textarea.form-control,
+html body #aiInput,
+html body #cname,
+html body #cemail,
+html body #cmessage,
+html body #contact input:focus,
+html body #contact textarea:focus,
+html body #contact input:active,
+html body #contact textarea:active,
+html body #contact input:hover,
+html body #contact textarea:hover,
+html body .form-control:focus,
+html body #aiInput:focus{
+  background-color:#161b26 !important;
+  background-image:none !important;
+  color:#f1f5ff !important;
+  -webkit-text-fill-color:#f1f5ff !important;
+  caret-color:#00c8ff !important;
+  border:1px solid rgba(255,255,255,.18) !important;
+}
+html body #contact input:focus,
+html body #contact textarea:focus,
+html body #aiInput:focus{
+  border-color:#00c8ff !important;
+  box-shadow:0 0 0 .2rem rgba(0,200,255,.2) !important;
+  outline:0 !important;
+}
+html body #contact ::placeholder,
+html body #aiInput::placeholder{color:rgba(241,245,255,.5) !important;-webkit-text-fill-color:rgba(241,245,255,.5) !important;opacity:1 !important}
+html body #contact input:-webkit-autofill,
+html body #contact input:-webkit-autofill:hover,
+html body #contact input:-webkit-autofill:focus,
+html body #contact textarea:-webkit-autofill,
+html body #aiInput:-webkit-autofill{
+  -webkit-text-fill-color:#f1f5ff !important;
+  -webkit-box-shadow:0 0 0 1000px #161b26 inset !important;
+  box-shadow:0 0 0 1000px #161b26 inset !important;
+  caret-color:#f1f5ff !important;
+}
+html[data-theme="light"] body #contact input,
+html[data-theme="light"] body #contact textarea,
+html[data-theme="light"] body #aiInput,
+html[data-theme="light"] body #contact input:focus,
+html[data-theme="light"] body #contact textarea:focus,
+html[data-theme="light"] body #aiInput:focus{
+  background-color:#ffffff !important;
+  color:#111827 !important;
+  -webkit-text-fill-color:#111827 !important;
+}
+</style>
+</body>
 </html>
 
 
