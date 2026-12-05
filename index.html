@@ -192,7 +192,7 @@
         <div class="v-bar" id="vBar"><i id="vFill"></i></div>
         <div class="v-time"><span id="vCur">0:00</span><span id="vDur">--:--</span></div>
       </div>
-      <audio id="vAudio" preload="metadata" src="./about-me.mp3"></audio>
+      <audio id="vAudio" preload="metadata" src="./test-audio.m4a"></audio>
     </div>
   </section>
 <!-- PROJECTS -->
@@ -448,6 +448,7 @@ a.addEventListener('ended',function(){ic.className='fa-solid fa-play';fill.style
 a.addEventListener('loadedmetadata',function(){dur.textContent=fmt(a.duration);});
 a.addEventListener('timeupdate',function(){cur.textContent=fmt(a.currentTime);if(a.duration)fill.style.width=(a.currentTime/a.duration*100)+'%';});
 a.addEventListener('error',function(){btn.disabled=true;title.textContent='Audio coming soon';dur.textContent='';});
+setTimeout(function(){if(a.error||a.networkState===3){btn.disabled=true;title.textContent='Audio coming soon';dur.textContent='';}},800);
 bar.addEventListener('click',function(e){if(!a.duration)return;var r=bar.getBoundingClientRect();a.currentTime=((e.clientX-r.left)/r.width)*a.duration;});
 })();
 </script></body>
