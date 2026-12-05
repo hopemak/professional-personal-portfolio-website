@@ -36,7 +36,17 @@
 @keyframes sSpinRev{to{transform:rotate(-360deg)}}
 @media (prefers-reduced-motion:reduce){.s-ring,.s-tile{animation:none}}
 </style>
-</head>
+<style id="voice-style">
+.voice-card{display:flex;align-items:center;gap:1.1rem;padding:1.2rem 1.4rem;border-radius:14px}
+.v-btn{flex:0 0 60px;height:60px;border-radius:50%;border:0;color:#fff;font-size:1.2rem;cursor:pointer;background:linear-gradient(135deg,var(--accent1),var(--accent2));box-shadow:0 0 20px rgba(0,200,255,.4);transition:transform .2s ease,box-shadow .2s ease}
+.v-btn:hover{transform:scale(1.07);box-shadow:0 0 30px rgba(0,200,255,.7)}
+.v-btn:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none}
+.v-body{flex:1;min-width:0}
+.v-bar{height:8px;margin:.6rem 0 .35rem;border-radius:8px;background:var(--glass-border);cursor:pointer;overflow:hidden}
+.v-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent1),var(--accent2))}
+.v-time{display:flex;justify-content:space-between;font-size:.72rem;opacity:.7}
+@media (prefers-reduced-motion:reduce){.v-btn{transition:none}.v-btn:hover{transform:none}}
+</style></head>
 <body data-theme="dark">
 <a class="skip-link" href="#main">Skip to content</a>
 <noscript><style>#loading{display:none!important}[data-aos]{opacity:1!important;transform:none!important}</style></noscript>
@@ -170,6 +180,19 @@
           <div class="mb-2 mt-3 small text-muted">Flutter <span style="opacity:.65">· Mobile Apps</span></div><div class="skill-bar"><i style="display:block;height:10px;width:70%;background:linear-gradient(90deg,var(--accent1),var(--accent2));border-radius:999px"></i></div>
         </div>
       </div>
+    </div>
+  </section>
+<!-- HEAR MY STORY -->
+  <section id="listen" class="container py-4" data-aos="fade-up">
+    <h3>Hear My Story</h3>
+    <div class="card-clean voice-card mt-3">
+      <button type="button" id="vPlay" class="v-btn" aria-label="Play audio introduction"><i class="fa-solid fa-play"></i></button>
+      <div class="v-body">
+        <strong id="vTitle">Listen to my introduction</strong>
+        <div class="v-bar" id="vBar"><i id="vFill"></i></div>
+        <div class="v-time"><span id="vCur">0:00</span><span id="vDur">--:--</span></div>
+      </div>
+      <audio id="vAudio" preload="metadata" src="./about-me.mp3"></audio>
     </div>
   </section>
 <!-- PROJECTS -->
@@ -411,7 +434,23 @@ function init(){
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script>
-</body>
+<script id="voice-script">
+(function(){
+var a=document.getElementById('vAudio');if(!a)return;
+var btn=document.getElementById('vPlay'),ic=btn.querySelector('i'),fill=document.getElementById('vFill'),
+    cur=document.getElementById('vCur'),dur=document.getElementById('vDur'),bar=document.getElementById('vBar'),
+    title=document.getElementById('vTitle');
+function fmt(s){if(!isFinite(s))return '--:--';var m=Math.floor(s/60),x=Math.floor(s%60);return m+':'+(x<10?'0':'')+x;}
+btn.addEventListener('click',function(){if(a.paused)a.play();else a.pause();});
+a.addEventListener('play',function(){ic.className='fa-solid fa-pause';btn.setAttribute('aria-label','Pause audio introduction');});
+a.addEventListener('pause',function(){ic.className='fa-solid fa-play';btn.setAttribute('aria-label','Play audio introduction');});
+a.addEventListener('ended',function(){ic.className='fa-solid fa-play';fill.style.width='0';cur.textContent='0:00';});
+a.addEventListener('loadedmetadata',function(){dur.textContent=fmt(a.duration);});
+a.addEventListener('timeupdate',function(){cur.textContent=fmt(a.currentTime);if(a.duration)fill.style.width=(a.currentTime/a.duration*100)+'%';});
+a.addEventListener('error',function(){btn.disabled=true;title.textContent='Audio coming soon';dur.textContent='';});
+bar.addEventListener('click',function(e){if(!a.duration)return;var r=bar.getBoundingClientRect();a.currentTime=((e.clientX-r.left)/r.width)*a.duration;});
+})();
+</script></body>
 </html>
 
 
