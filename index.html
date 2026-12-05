@@ -460,3 +460,48 @@ bar.addEventListener('click',function(e){if(!a.duration)return;var r=bar.getBoun
 
 
 
+<style id="voice-fix-style">
+.voice-card{position:relative;z-index:50}
+#vPlay,#vBar{position:relative;z-index:60;pointer-events:auto !important;cursor:pointer}
+#vPlay:disabled{opacity:1;cursor:pointer}
+#vStatus{display:block;font-size:.75rem;opacity:.75;margin-top:.15rem}
+</style>
+<script id="voice-fix-script">
+(function(){
+function go(){
+  var old=document.getElementById('vPlay'),a=document.getElementById('vAudio');
+  if(!old||!a)return;
+  var btn=old.cloneNode(true);old.parentNode.replaceChild(btn,old);
+  btn.disabled=false;btn.removeAttribute('disabled');
+  var ic=btn.querySelector('i'),fill=document.getElementById('vFill'),
+      cur=document.getElementById('vCur'),dur=document.getElementById('vDur'),
+      title=document.getElementById('vTitle');
+  var st=document.createElement('small');st.id='vStatus';st.textContent='Ready. Click play.';
+  title.parentNode.insertBefore(st,title.nextSibling);
+  title.textContent='Listen to my introduction';
+  function fmt(s){if(!isFinite(s))return '--:--';var m=Math.floor(s/60),x=Math.floor(s%60);return m+':'+(x<10?'0':'')+x;}
+  a.src='./about-me.wav?v='+Date.now();a.load();
+  document.addEventListener('click',function(e){
+    var t=e.target;
+    if(t.closest&&t.closest('#vPlay')){
+      e.preventDefault();
+      if(a.paused){
+        st.textContent='Starting...';
+        var p=a.play();
+        if(p&&p.catch)p.catch(function(err){st.textContent='Cannot play: '+err.name+' - '+err.message;});
+      }else{a.pause();}
+    }else if(t.closest&&t.closest('#vBar')&&a.duration){
+      var b=document.getElementById('vBar').getBoundingClientRect();
+      a.currentTime=((e.clientX-b.left)/b.width)*a.duration;
+    }
+  },true);
+  a.addEventListener('playing',function(){ic.className='fa-solid fa-pause';st.textContent='Playing';});
+  a.addEventListener('pause',function(){ic.className='fa-solid fa-play';st.textContent='Paused';});
+  a.addEventListener('ended',function(){ic.className='fa-solid fa-play';fill.style.width='0';cur.textContent='0:00';st.textContent='Finished. Click play to hear it again.';});
+  a.addEventListener('loadedmetadata',function(){dur.textContent=fmt(a.duration);});
+  a.addEventListener('timeupdate',function(){cur.textContent=fmt(a.currentTime);if(a.duration)fill.style.width=(a.currentTime/a.duration*100)+'%';});
+  a.addEventListener('error',function(){st.textContent='The audio file could not be loaded.';});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+})();
+</script>
