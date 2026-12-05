@@ -35,12 +35,27 @@ async function githubSummary() {
       fetch('https://api.github.com/users/hopemak/repos?per_page=100&sort=updated', { headers: h })
     ]);
     if (!u.ok || !r.ok) throw new Error('github ' + u.status + ' ' + r.status);
-    const user = await u.json(), repos = await r.json();
-    const lines = repos.filter(x => !x.fork).slice(0, 30).map(x =>
-      '- ' + x.name + ': ' + (x.description || 'no description') + ' | language: ' + (x.language || 'n/a') +
-      ' | stars: ' + x.stargazers_count + ' | last push: ' + String(x.pushed_at).slice(0, 10) + ' | ' + x.html_url);
+    const user = await u.json();
+    const repos = (await r.json()).filter(x => !x.fork);
+    const top = repos.slice(0, 12);
+    const rh = Object.assign({}, h, { Accept: 'application/vnd.github.raw+json' });
+    const readmes = await Promise.all(top.map(async x => {
+      try {
+        const rr = await fetch('https://api.github.com/repos/hopemak/' + x.name + '/readme', { headers: rh });
+        if (!rr.ok) return '';
+        const t = (await rr.text()).replace(/!\[[^\]]*\]\([^)]*\)/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+        return t.slice(0, 900);
+      } catch (e) { return ''; }
+    }));
+    const lines = top.map((x, i) => '- ' + x.name + ': ' + (x.description || 'no description') +
+      ' | language: ' + (x.language || 'n/a') +
+      (x.topics && x.topics.length ? ' | topics: ' + x.topics.join(', ') : '') +
+      ' | stars: ' + x.stargazers_count + ' | last push: ' + String(x.pushed_at).slice(0, 10) + ' | ' + x.html_url +
+      (readmes[i] ? '\n  README: ' + readmes[i] : '\n  (no README found)'));
+    const rest = repos.slice(12).map(x => x.name).join(', ');
     cache = { t: Date.now(), text: 'GITHUB ACCOUNT hopemak: ' + user.public_repos + ' public repos, ' +
-      user.followers + ' followers, bio: ' + (user.bio || 'none') + '.\nOwn repositories, newest first:\n' + lines.join('\n') };
+      user.followers + ' followers, bio: ' + (user.bio || 'none') + '.\nWhen asked about a GitHub project, explain it from its description and README below. If a repo has no README, say you only know its name, language and description.\nOwn repositories, newest first:\n' +
+      lines.join('\n') + (rest ? '\nOlder repositories (names only): ' + rest : '') };
   } catch (e) {
     if (!cache.text) return 'GitHub data could not be loaded right now.';
   }
