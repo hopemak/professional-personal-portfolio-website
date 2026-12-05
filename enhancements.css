@@ -223,3 +223,48 @@
 .ai-msg strong{display:block;font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--accent1)}
 .ai-msg.user strong{color:var(--muted)}
 .ai-msg p{margin:.15rem 0 0;font-size:.92rem;line-height:1.5;white-space:pre-wrap}
+
+/* ===== Form fields: keep dark background and readable text ===== */
+.form-control,
+.form-control:focus,
+.form-control:active,
+textarea.form-control,
+textarea.form-control:focus,
+#aiInput,
+#aiInput:focus{
+  background-color:rgba(255,255,255,.05) !important;
+  color:#e8eefc !important;
+  caret-color:var(--accent1);
+  border:1px solid var(--glass-border);
+}
+.form-control:focus,#aiInput:focus{
+  border-color:var(--accent1) !important;
+  box-shadow:0 0 0 .2rem rgba(0,200,255,.18) !important;
+  outline:0;
+}
+.form-control::placeholder,#aiInput::placeholder{color:rgba(232,238,252,.5) !important;opacity:1}
+/* browser autofill */
+.form-control:-webkit-autofill,
+.form-control:-webkit-autofill:hover,
+.form-control:-webkit-autofill:focus{
+  -webkit-text-fill-color:#e8eefc !important;
+  -webkit-box-shadow:0 0 0 1000px #11151f inset !important;
+  box-shadow:0 0 0 1000px #11151f inset !important;
+  caret-color:#e8eefc;
+  transition:background-color 9999s ease-out 0s;
+}
+/* light theme */
+[data-theme="light"] .form-control,
+[data-theme="light"] .form-control:focus,
+[data-theme="light"] #aiInput,
+[data-theme="light"] #aiInput:focus{
+  background-color:#fff !important;
+  color:#111827 !important;
+}
+[data-theme="light"] .form-control::placeholder,
+[data-theme="light"] #aiInput::placeholder{color:rgba(17,24,39,.5) !important}
+[data-theme="light"] .form-control:-webkit-autofill{
+  -webkit-text-fill-color:#111827 !important;
+  -webkit-box-shadow:0 0 0 1000px #fff inset !important;
+  box-shadow:0 0 0 1000px #fff inset !important;
+}
