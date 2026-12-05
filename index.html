@@ -46,6 +46,25 @@
 .v-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent1),var(--accent2))}
 .v-time{display:flex;justify-content:space-between;font-size:.72rem;opacity:.7}
 @media (prefers-reduced-motion:reduce){.v-btn{transition:none}.v-btn:hover{transform:none}}
+</style><style id="connect-style">
+.ch-wrap{max-width:860px}
+.ch-badge{display:inline-flex;align-items:center;gap:.55rem;margin:0 0 .9rem;padding:.35rem .9rem;border-radius:999px;border:1px solid var(--glass-border);background:rgba(0,200,255,.07);font-size:.8rem;font-weight:600}
+.ch-dot{width:9px;height:9px;border-radius:50%;background:#2ee59d;box-shadow:0 0 0 0 rgba(46,229,157,.6);animation:chPulse 2s infinite}
+@keyframes chPulse{70%{box-shadow:0 0 0 9px rgba(46,229,157,0)}100%{box-shadow:0 0 0 0 rgba(46,229,157,0)}}
+.ch-lead{margin:0 0 .8rem;color:var(--muted)}
+.ch-chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.2rem}
+.ch-chip{padding:.4rem 1rem;border-radius:999px;border:1px solid var(--glass-border);background:rgba(255,255,255,.04);color:inherit;font-size:.85rem;font-weight:600;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.ch-chip:hover{transform:translateY(-2px);border-color:var(--accent1)}
+.ch-chip.on{color:#fff;border-color:transparent;background:linear-gradient(135deg,var(--accent1),var(--accent2));box-shadow:0 0 16px rgba(0,200,255,.35)}
+.ch-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+.ch-card{display:flex;align-items:center;gap:.9rem;padding:1rem 1.1rem;border-radius:14px;border:1px solid var(--glass-border);background:linear-gradient(135deg,rgba(0,200,255,.08),rgba(140,90,255,.10));color:inherit;text-decoration:none;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.ch-card:hover{color:inherit;transform:translateY(-4px);border-color:var(--accent1);box-shadow:0 10px 28px rgba(0,200,255,.18)}
+.ch-card>i{flex:0 0 48px;height:48px;border-radius:12px;display:grid;place-items:center;font-size:1.3rem;color:#fff;background:linear-gradient(135deg,var(--accent1),var(--accent2));box-shadow:0 0 16px rgba(0,200,255,.35)}
+.ch-card strong{display:block}
+.ch-card small{display:block;color:var(--muted);font-size:.78rem}
+.ch-copy{display:inline-flex;align-items:center;gap:.5rem;margin-top:1.1rem;padding:.5rem 1.1rem;border-radius:999px;border:1px dashed var(--accent1);background:transparent;color:inherit;font-size:.85rem;font-weight:600;cursor:pointer}
+.ch-copy:hover{background:rgba(0,200,255,.08)}
+@media (prefers-reduced-motion:reduce){.ch-dot{animation:none}.ch-chip,.ch-card{transition:none}.ch-chip:hover,.ch-card:hover{transform:none}}
 </style></head>
 <body data-theme="dark">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -361,29 +380,26 @@
 
   <!-- Contact -->
   <section id="contact" class="py-5" data-aos="fade-up">
-    <h3>Contact</h3>
-    <div class="row mt-3">
-      <div class="col-lg-7">
-        <form id="contactForm" data-endpoint="/api/contact">
-          <div class="mb-3"><label class="form-label">Name</label><input id="cname" class="form-control" placeholder="Your name" required></div>
-          <div class="mb-3"><label class="form-label">Email</label><input id="cemail" type="email" class="form-control" placeholder="you@example.com" required></div>
-          <div class="mb-3"><label class="form-label">Message</label><textarea id="cmessage" class="form-control" rows="5" required></textarea></div>
-          <button class="btn btn-primary">Send</button>
-          <p id="formStatus" class="small mt-3" role="status" aria-live="polite"></p>
-        </form>
+    <h3>Let's Work Together</h3>
+    <div id="connect-hub" class="ch-wrap mt-3">
+      <p class="ch-badge"><span class="ch-dot"></span>Open to freelance, remote work and collaboration</p>
+      <p class="ch-lead">What would you like to talk about? Pick one, and the email will be ready to send.</p>
+      <div class="ch-chips" role="group" aria-label="Purpose of your message">
+        <button type="button" class="ch-chip on" data-k="hire">Hire me</button>
+        <button type="button" class="ch-chip" data-k="free">Freelance project</button>
+        <button type="button" class="ch-chip" data-k="collab">Collaborate</button>
+        <button type="button" class="ch-chip" data-k="mentor">Mentoring</button>
+        <button type="button" class="ch-chip" data-k="hi">Just say hi</button>
       </div>
-
-      <div class="col-lg-5">
-        <div class="card-clean">
-          <h6>AI Chat (Demo)</h6>
-          <div id="aiChat" style="min-height:220px;border-radius:8px;padding:10px;background:rgba(255,255,255,0.01);border:1px solid var(--glass-border);margin-bottom:.6rem;overflow:auto"></div>
-          <div class="input-group">
-            <input id="aiInput" class="form-control" placeholder="Ask about my work (demo)"/>
-            <button id="aiSend" class="btn btn-primary">Ask</button>
-          </div>
-        </div>
+      <div class="ch-grid">
+        <a id="chMail" class="ch-card" href="#"><i class="fa-solid fa-envelope"></i><div><strong>Email</strong><small>Opens a ready-to-send message</small></div></a>
+        <a class="ch-card" href="https://t.me/winnerga" target="_blank" rel="noopener"><i class="fa-brands fa-telegram"></i><div><strong>Telegram</strong><small>Chat with me directly</small></div></a>
+        <a class="ch-card" href="https://www.linkedin.com/in/abdi-mekonin-5327b62a1" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin"></i><div><strong>LinkedIn</strong><small>Connect professionally</small></div></a>
+        <a class="ch-card" href="https://www.instagram.com/hopemake.ai" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i><div><strong>Instagram</strong><small>See my AI content</small></div></a>
       </div>
+      <button type="button" id="chCopy" class="ch-copy"><i class="fa-regular fa-copy"></i><span>Copy my email address</span></button>
     </div>
+    <div hidden><div id="aiChat"></div><input id="aiInput"><button id="aiSend" type="button"></button></div>
   </section>
 </main>
 
@@ -506,7 +522,39 @@ html[data-theme="light"] body #aiInput:focus{
   -webkit-text-fill-color:#111827 !important;
 }
 </style>
-</body>
+<script id="connect-script">
+(function(){
+var EMAIL='abdinegash41@gmail.com';
+var P={
+ hire:['Job opportunity for Abdi','Hi Abdi,\n\nI found your portfolio and would like to talk about a role.\n\n'],
+ free:['Freelance project','Hi Abdi,\n\nI have a project I would like your help with.\n\n'],
+ collab:['Collaboration idea','Hi Abdi,\n\nI would like to collaborate with you on something.\n\n'],
+ mentor:['Mentoring request','Hi Abdi,\n\nI would like to learn from you. Could you mentor me?\n\n'],
+ hi:['Hello from your portfolio','Hi Abdi,\n\nI visited your portfolio and wanted to say hello.\n\n']
+};
+function init(){
+  var mail=document.getElementById('chMail'),chips=document.querySelectorAll('#connect-hub .ch-chip'),btn=document.getElementById('chCopy');
+  if(!mail||!btn)return;
+  function pick(k){
+    [].forEach.call(chips,function(c){c.classList.toggle('on',c.getAttribute('data-k')===k);});
+    mail.href='mailto:'+EMAIL+'?subject='+encodeURIComponent(P[k][0])+'&body='+encodeURIComponent(P[k][1]);
+  }
+  [].forEach.call(chips,function(c){c.addEventListener('click',function(){pick(c.getAttribute('data-k'));});});
+  pick('hire');
+  var label=btn.querySelector('span'),orig=label.textContent;
+  function done(){label.textContent='Copied! '+EMAIL;setTimeout(function(){label.textContent=orig;},2200);}
+  function fallback(){
+    var t=document.createElement('textarea');t.value=EMAIL;document.body.appendChild(t);t.select();
+    try{document.execCommand('copy');done();}catch(e){label.textContent=EMAIL;}
+    document.body.removeChild(t);
+  }
+  btn.addEventListener('click',function(){
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(EMAIL).then(done,fallback);else fallback();
+  });
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script></body>
 </html>
 
 
