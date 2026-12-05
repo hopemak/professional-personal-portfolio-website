@@ -216,3 +216,10 @@
 .t-dots button{width:8px;height:8px;padding:0;border:0;border-radius:8px;background:var(--glass-border);cursor:pointer;transition:width .25s,background .25s}
 .t-dots button.on{width:22px;background:linear-gradient(90deg,var(--accent1),var(--accent2))}
 @media (prefers-reduced-motion:reduce){.t-card{transition:none}}
+
+/* ===== AI chat ===== */
+#aiChat{max-height:340px}
+.ai-msg{margin-bottom:.8rem}
+.ai-msg strong{display:block;font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--accent1)}
+.ai-msg.user strong{color:var(--muted)}
+.ai-msg p{margin:.15rem 0 0;font-size:.92rem;line-height:1.5;white-space:pre-wrap}

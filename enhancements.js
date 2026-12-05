@@ -272,3 +272,49 @@ function init(){
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
+
+/* ===== AI chat (real, via /api/chat) ===== */
+(function(){
+var log=document.getElementById('aiChat'),inp=document.getElementById('aiInput'),btn=document.getElementById('aiSend');
+if(!log||!inp||!btn)return;
+var card=log.closest('.card-clean'),hist=[],busy=false;
+var TOPICS={
+ "Projects":"Tell me about Abdi's projects.",
+ "Skills":"What are Abdi's main skills and tech stack?",
+ "Experience":"Summarize Abdi's experience and timeline.",
+ "Hire Abdi":"Is Abdi available to hire, and how can I contact him?"
+};
+inp.placeholder='Ask about my portfolio or GitHub';
+var h6=card&&card.querySelector('h6');if(h6)h6.textContent='AI Assistant';
+function add(role,text){
+  var d=document.createElement('div');d.className='ai-msg '+role;
+  var s=document.createElement('strong');s.textContent=role==='user'?'You':'AI';
+  var p=document.createElement('p');p.textContent=text;
+  d.appendChild(s);d.appendChild(p);log.appendChild(d);log.scrollTop=log.scrollHeight;return d;
+}
+function send(q){
+  q=(q||'').trim().slice(0,300);if(!q||busy)return;
+  busy=true;inp.value='';add('user',q);hist.push({role:'user',content:q});
+  var wait=add('ai','Thinking...');
+  fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:hist})})
+   .then(function(r){if(!r.ok)throw 0;return r.json();})
+   .then(function(d){var t=d.reply||'';wait.querySelector('p').textContent=t;hist.push({role:'assistant',content:t});log.scrollTop=log.scrollHeight;})
+   .catch(function(){
+     wait.remove();hist.pop();
+     if(typeof window.sendAi==='function'){inp.value=q;window.sendAi();}
+     else add('ai','The AI is not available right now. Please use the contact form.');
+   })
+   .then(function(){busy=false;});
+}
+document.addEventListener('click',function(e){
+  var t=e.target;if(!t.closest)return;
+  if(t.closest('#aiSend')){e.preventDefault();e.stopImmediatePropagation();send(inp.value);return;}
+  if(card&&card.contains(t)&&t!==inp){
+    var key=(t.textContent||'').trim();
+    if(TOPICS[key]){e.preventDefault();e.stopImmediatePropagation();send(TOPICS[key]);}
+  }
+},true);
+document.addEventListener('keydown',function(e){
+  if(e.key==='Enter'&&e.target===inp){e.preventDefault();e.stopImmediatePropagation();send(inp.value);}
+},true);
+})();
